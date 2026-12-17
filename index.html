@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#241638">
+<title>Una carta para Virginia 💜</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 12px;display:grid;place-items:center;overflow-x:hidden;color:#fff5ff;font-family:Georgia,serif;background:radial-gradient(circle at 15% 10%,#68477e,transparent 34%),radial-gradient(circle at 90% 90%,#62345f,transparent 38%),linear-gradient(145deg,#160f24,#2b1740 55%,#160f28)}
+#sky,#petals{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.card{position:relative;z-index:2;width:min(94vw,480px);padding:27px 21px 25px;text-align:center;border:1px solid #e8caff55;border-radius:28px;background:#21152fee;box-shadow:0 20px 70px #09051199,0 0 35px #c18aff20}
+.small{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d9b8f6}
+h1{font-weight:normal;font-size:clamp(33px,9vw,45px);color:#e3c4ff;margin:10px 0;text-shadow:0 0 20px #bb85f088}
+p.intro{font-size:16px;line-height:1.6;color:#f7eafa}
+.flowers{font-size:34px;letter-spacing:5px;animation:sway 4s ease-in-out infinite}
+.pigs{display:flex;justify-content:center;gap:14px;margin:12px 0}
+.pig{font-size:49px;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.pig:nth-child(2){font-size:61px;animation-delay:.35s}.pig:nth-child(3){animation-delay:.7s}
+.envelope-wrap{height:178px;display:grid;place-items:center;margin:15px auto 8px;perspective:800px}
+.envelope{position:relative;width:230px;height:142px;border-radius:9px;background:#b98bd8;box-shadow:0 13px 30px #09051166;transform-style:preserve-3d}
+.env-back{position:absolute;inset:0;background:#a879c9;border-radius:9px}
+.env-front{position:absolute;inset:0;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);background:#d0a7eb;z-index:3;border-radius:9px}
+.env-flap{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 65%);background:#e4c8f4;transform-origin:top;transition:transform 1s ease;z-index:4}
+.seal{position:absolute;z-index:5;left:calc(50% - 18px);top:67px;font-size:34px;transition:opacity .4s}
+.letter-paper{position:absolute;z-index:2;left:10px;right:10px;bottom:8px;height:122px;padding:12px 8px;background:#fff6ff;color:#704b83;border-radius:5px;font-size:12px;line-height:1.4;transition:transform 1.2s ease,bottom 1.2s ease;box-shadow:0 2px 8px #40204a33}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.envelope.open .letter-paper{transform:translateY(-112px);bottom:15px}
+button{border:0;border-radius:999px;padding:13px 21px;margin:7px 3px;cursor:pointer;background:linear-gradient(120deg,#f0dcff,#c99af4);color:#301942;font:bold 14px Arial;box-shadow:0 7px 22px #b77be944}
+.secondary{background:#ffffff12;color:#f2ddff;border:1px solid #e2c4ff66;box-shadow:none}
+#full-letter{display:none;text-align:left;margin-top:18px;padding:20px 17px;border-radius:18px;border:1px solid #e4c6ff44;background:#ffffff09;color:#fff2ff;font-size:16px;line-height:1.82;animation:fade .9s ease}
+#full-letter.show{display:block}#full-letter p{margin:0 0 13px}
+.sign{text-align:right;color:#e2c2ff;font-style:italic;margin-top:14px}
+.code{font:12px "Courier New";color:#c9a6df;margin-top:18px}
+.fall{position:absolute;top:-40px;animation:fall linear forwards;filter:drop-shadow(0 0 8px #d7a6ff77)}
+.star{position:absolute;color:#fff0ff;animation:twinkle 2s infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}@keyframes sway{50%{transform:rotate(3deg) scale(1.04)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translateY(115vh) rotate(300deg);opacity:0}}
+@keyframes twinkle{50%{opacity:.18;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div><div id="petals"></div>
+<main class="card">
+ <div class="small">Un detalle hecho con todo mi cariño</div>
+ <div class="flowers">💜 🌸 💜 🌷 💜</div>
+ <h1>Para Virginia</h1>
+ <p class="intro">Un pequeño universo de flores, ternura y amor… solo para ti.</p>
+ <div class="pigs"><span class="pig">🐷</span><span class="pig">🐽</span><span class="pig">🐷</span></div>
+ <p class="intro">Hay una carta esperando para contarte algo que llevo en el corazón.</p>
+ <div class="envelope-wrap">
+  <div class="envelope" id="envelope">
+   <div class="env-back"></div>
+   <div class="letter-paper">Para Virginia 💜<br><br>Con amor, de alguien que te quiere muchísimo…</div>
+   <div class="env-front"></div><div class="env-flap"></div><div class="seal">💜</div>
+  </div>
+ </div>
+ <button id="open">Desliza… abre tu carta 💌</button>
+ <button id="petal-btn" class="secondary">Lluvia de flores ✨</button>
+ <section id="full-letter" aria-live="polite">
+  <p>Mi Virginia:</p>
+  <p>Quiero que sepas cuánto te amo y lo importante que eres para mí. A veces siento que las palabras se quedan pequeñas cuando intento explicar todo lo que llevo en el corazón, pero aun así quiero decírtelo.</p>
+  <p>Me encanta tenerte en mi vida: compartir conversaciones, risas, abrazos y esos momentos sencillos que, cuando son contigo, se vuelven recuerdos especiales. No necesito que todo sea perfecto; quiero que lo nuestro sea sincero, que podamos escucharnos, cuidarnos y seguir descubriéndonos día a día.</p>
+  <p>Quiero acompañarte en tus alegrías, darte calma cuando el mundo pese y celebrar cada uno de tus logros. Quiero seguir eligiéndote con ternura, respeto, paciencia y amor, no solo con palabras bonitas, sino también con mis acciones.</p>
+  <p>Si pudiera regalarte todas las flores moradas del mundo, lo haría. Y si cada estrella pudiera decirte cuánto te amo, el cielo entero estaría hablando de ti.</p>
+  <p>Gracias por ser tú, por existir y por permitirme compartir este camino contigo. Te amo muchísimo, Virginia. 💜</p>
+  <div class="sign">Con todo mi amor, hoy y cada día. 💜</div>
+ </section>
+ <div class="code">const miAmor = "Virginia";<br>while (miAmor) { cuidarte(); amarte(); }</div>
+</main>
+<script>
+const sky=document.getElementById('sky'),petals=document.getElementById('petals');
+for(let i=0;i<65;i++){let s=document.createElement('span');s.className='star';s.textContent='✧';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDelay=Math.random()*3+'s';s.style.fontSize=(8+Math.random()*15)+'px';sky.appendChild(s)}
+function flower(){let e=document.createElement('span');e.className='fall';e.textContent=['🌸','💜','🌷','✿'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(17+Math.random()*22)+'px';e.style.animationDuration=(6+Math.random()*5)+'s';petals.appendChild(e);setTimeout(()=>e.remove(),11500)}
+setInterval(flower,650);
+function shower(){for(let i=0;i<24;i++)setTimeout(flower,i*65)}
+document.getElementById('open').addEventListener('click',()=>{document.getElementById('envelope').classList.add('open');document.getElementById('full-letter').classList.add('show');document.getElementById('open').textContent='Mi corazón está abierto 💜';shower()});
+document.getElementById('petal-btn').addEventListener('click',shower);
+</script>
+</body></html>
